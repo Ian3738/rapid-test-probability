@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="快篩村的 A4 列印教具，含身分卡、兩種快篩籌碼和兩輪統計單。">
+  <title>列印教具｜快篩陽性，可信嗎？</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body class="print-page">
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="site-name" href="index.html">快篩陽性，可信嗎？</a>
+      <nav aria-label="主導覽">
+        <a href="index.html">快篩模擬</a>
+        <a href="village.html">快篩村</a>
+        <a href="print.html" aria-current="page">列印教具</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="intro" aria-labelledby="print-title">
+      <h1 id="print-title">列印教具</h1>
+      <p class="lead">身分卡、快篩籌碼和兩輪統計單，共 7 個 A4 頁面。裁切線在黑白列印時也會保留。</p>
+      <div class="print-actions">
+        <button id="print-button" class="primary" type="button" hidden>列印教具</button>
+        <a href="village.html">查看活動規則</a>
+      </div>
+    </section>
+
+    <section class="section print-setup" aria-labelledby="print-setup-title">
+      <h2 id="print-setup-title">45 人班級的列印份數</h2>
+      <p>第一輪用 5 張確診卡和 40 張健康卡。第二輪用 15 張確診卡和 30 張健康卡。第一輪回收後可重複使用同一批卡。</p>
+      <ol class="print-instructions">
+        <li>在列印視窗選 A4 直式、實際大小（100%），並關閉頁首與頁尾。每張身分卡為 90 × 54 公釐。</li>
+        <li>身分卡用雙面列印，沿長邊翻頁。第 1–2 頁印 2 份，可裁出 20 張確診卡。另開一次列印，第 3–4 頁印 4 份，可裁出 40 張健康卡。正反面沿同一組裁切線對位，可先各試印一張。</li>
+        <li>第 5–7 頁單面印 1 份。沿虛線剪下籌碼後，兩種各有 10 枚。第 6、7 頁各是一輪的統計單。</li>
+      </ol>
+    </section>
+
+    <svg class="svg-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="cassette" viewBox="0 0 100 42">
+          <rect x="1" y="2" width="98" height="38" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+          <rect x="11" y="16" width="53" height="17" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="82" cy="24.5" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <text x="25" y="13" text-anchor="middle" font-size="10" fill="currentColor">C</text>
+          <text x="48" y="13" text-anchor="middle" font-size="10" fill="currentColor">T</text>
+          <path d="M25 20v9" fill="none" stroke="currentColor" stroke-width="3"/>
+        </symbol>
+        <symbol id="test-line" viewBox="0 0 100 42">
+          <path d="M48 20v9" fill="none" stroke="currentColor" stroke-width="3"/>
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="print-sheets">
+      <section class="print-sheet card-sheet" aria-labelledby="sheet-1">
+        <h2 id="sheet-1" class="sheet-label">第 1 頁｜確診身分卡</h2>
+        <div class="card-grid">
+          <div class="identity-card"><span class="card-caption">身分卡</span><span class="accent">確診</span></div>
+          <div class="identity-card"><span class="card-caption">身分卡</span><span class="accent">確診</span></div>
+          <div class="identity-card"><span class="card-caption">身分卡</span><span class="accent">確診</span></div>
+          <div class="identity-card"><span class="card-caption">身分卡</span><span class="accent">確診</span></div>
+          <div class="identity-card"><span class="card-caption">身分卡</span><span class="accent">確診</span></div>
+          <div class="identity-card"><span class="card-caption">身分卡</span><span class="accent">確診</span></div>
+          <div class="identity-card"><span class="card-caption">身分卡</span><span class="accent">確診</span></div>
+          <div class="identity-card"><span class="card-caption">身分卡</span><span class="accent">確診</span></div>
+          <div class="identity-card"><span class="card-caption">身分卡</span><span class="accent">確診</span></div>
+          <div class="identity-card"><span class="card-caption">身分卡</span><span class="accent">確診</span></div>
+        </div>
+      </section>
+
+      <section class="print-sheet card-sheet" aria-labelledby="sheet-2">
+        <h2 id="sheet-2" class="sheet-label">第 2 頁｜身分卡背面</h2>
+        <div class="card-grid">
+          <div class="identity-card card-back"><div class="back-design"><span>快篩村</span><span class="card-caption">身分卡</span></div></div>
+          <div class="identity-card card-back"><div class="back-design"><span>快篩村</span><span class="card-caption">身分卡</span></div></div>
+          <div class="identity-card card-back"><div class="back-design"><span>快篩村</span><span class="card-caption">身分卡</span></div></div>
+          <div class="identity-card card-back"><div class="back-design"><span>快篩村</span><span class="card-caption">身分卡</span></div></div>
+          <div class="identity-card card-back"><div class="back-design"><span>快篩村</span><span class="card-caption">身分卡</span></div></div>
+          <div class="identity-card card-back"><div class="back-design"><span>快篩村</span><span class="card-caption">身分卡</span></div></div>
+          <div class="identity-card card-back"><div class="back-design"><span>快篩村</span><span class="card-caption">身分卡</span></div></div>
+          <div class="identity-card card-back"><div class="back-design"><span>快篩村</span><span class="card-caption">身分卡</span></div></div>
+          <div class="identity-card card-back"><div class="back-design"><span>快篩村</span><span class="card-caption">身分卡</span></div></div>
+          <div class="identity-card card-back"><div class="back-design"><span>快篩村</span><span class="card-caption">身分卡</span></div></div>
+        </div>
+      </section>
+
+      <section class="print-sheet card-sheet" aria-labelledby="sheet-3">
+        <h2 id="sheet-3" class="sheet-label">第 3 頁｜健康身分卡</h2>
+        <div class="card-grid">
+          <div class="identity-card"><span class="card-caption">身分卡</span><span>健康</span></div>
+          <div class="identity-card"><span class="card-caption">身分卡</span><span>健康</span></div>
+          <div class="identity-card"><span class="card-caption">身分卡</span><span>健康</span></div>
+          <div class="identity-card"><span class="card-caption">身分卡</span><span>健康</span></div>
+          <div class="identity-card"><span class="card-caption">身分卡</span><span>健康</span></div>
+          <div class="identity-card"><span class="card-caption">身分卡</span><span>健康</span></div>
+          <div class="identity-card"><span class="card-caption">身分卡</span><span>健康</span></div>
+          <div class="identity-card"><span class="card-caption">身分卡</span><span>健康</span></div>
+          <div class="identity-card"><span class="card-caption">身分卡</span><span>健康</span></div>
+          <div class="identity-card"><span class="card-caption">身分卡</span><span>健康</span></div>
+        </div>
+      </section>
+
+      <section class="print-sheet card-sheet" aria-labelledby="sheet-4">
+        <h2 id="sheet-4" class="sheet-label">第 4 頁｜身分卡背面</h2>
+        <div class="card-grid">
+          <div class="identity-card card-back"><div class="back-design"><span>快篩村</span><span class="card-caption">身分卡</span></div></div>
+          <div class="identity-card card-back"><div class="back-design"><span>快篩村</span><span class="card-caption">身分卡</span></div></div>
+          <div class="identity-card card-back"><div class="back-design"><span>快篩村</span><span class="card-caption">身分卡</span></div></div>
+          <div class="identity-card card-back"><div class="back-design"><span>快篩村</span><span class="card-caption">身分卡</span></div></div>
+          <div class="identity-card card-back"><div class="back-design"><span>快篩村</span><span class="card-caption">身分卡</span></div></div>
+          <div class="identity-card card-back"><div class="back-design"><span>快篩村</span><span class="card-caption">身分卡</span></div></div>
+          <div class="identity-card card-back"><div class="back-design"><span>快篩村</span><span class="card-caption">身分卡</span></div></div>
+          <div class="identity-card card-back"><div class="back-design"><span>快篩村</span><span class="card-caption">身分卡</span></div></div>
+          <div class="identity-card card-back"><div class="back-design"><span>快篩村</span><span class="card-caption">身分卡</span></div></div>
+          <div class="identity-card card-back"><div class="back-design"><span>快篩村</span><span class="card-caption">身分卡</span></div></div>
+        </div>
+      </section>
+
+      <section class="print-sheet tokens-sheet" aria-labelledby="sheet-5">
+        <h2 id="sheet-5" class="sheet-label">第 5 頁｜快篩籌碼</h2>
+        <div class="token-grid">
+          <div class="token"><svg viewBox="0 0 100 42" aria-hidden="true"><use href="#cassette"/><use href="#test-line"/></svg><span>兩條線</span></div>
+          <div class="token"><svg viewBox="0 0 100 42" aria-hidden="true"><use href="#cassette"/><use href="#test-line"/></svg><span>兩條線</span></div>
+          <div class="token"><svg viewBox="0 0 100 42" aria-hidden="true"><use href="#cassette"/><use href="#test-line"/></svg><span>兩條線</span></div>
+          <div class="token"><svg viewBox="0 0 100 42" aria-hidden="true"><use href="#cassette"/><use href="#test-line"/></svg><span>兩條線</span></div>
+          <div class="token"><svg viewBox="0 0 100 42" aria-hidden="true"><use href="#cassette"/><use href="#test-line"/></svg><span>兩條線</span></div>
+          <div class="token"><svg viewBox="0 0 100 42" aria-hidden="true"><use href="#cassette"/><use href="#test-line"/></svg><span>兩條線</span></div>
+          <div class="token"><svg viewBox="0 0 100 42" aria-hidden="true"><use href="#cassette"/><use href="#test-line"/></svg><span>兩條線</span></div>
+          <div class="token"><svg viewBox="0 0 100 42" aria-hidden="true"><use href="#cassette"/><use href="#test-line"/></svg><span>兩條線</span></div>
+          <div class="token"><svg viewBox="0 0 100 42" aria-hidden="true"><use href="#cassette"/><use href="#test-line"/></svg><span>兩條線</span></div>
+          <div class="token"><svg viewBox="0 0 100 42" aria-hidden="true"><use href="#cassette"/><use href="#test-line"/></svg><span>兩條線</span></div>
+          <div class="token"><svg viewBox="0 0 100 42" aria-hidden="true"><use href="#cassette"/></svg><span>一條線</span></div>
+          <div class="token"><svg viewBox="0 0 100 42" aria-hidden="true"><use href="#cassette"/></svg><span>一條線</span></div>
+          <div class="token"><svg viewBox="0 0 100 42" aria-hidden="true"><use href="#cassette"/></svg><span>一條線</span></div>
+          <div class="token"><svg viewBox="0 0 100 42" aria-hidden="true"><use href="#cassette"/></svg><span>一條線</span></div>
+          <div class="token"><svg viewBox="0 0 100 42" aria-hidden="true"><use href="#cassette"/></svg><span>一條線</span></div>
+          <div class="token"><svg viewBox="0 0 100 42" aria-hidden="true"><use href="#cassette"/></svg><span>一條線</span></div>
+          <div class="token"><svg viewBox="0 0 100 42" aria-hidden="true"><use href="#cassette"/></svg><span>一條線</span></div>
+          <div class="token"><svg viewBox="0 0 100 42" aria-hidden="true"><use href="#cassette"/></svg><span>一條線</span></div>
+          <div class="token"><svg viewBox="0 0 100 42" aria-hidden="true"><use href="#cassette"/></svg><span>一條線</span></div>
+          <div class="token"><svg viewBox="0 0 100 42" aria-hidden="true"><use href="#cassette"/></svg><span>一條線</span></div>
+        </div>
+      </section>
+
+      <section class="print-sheet record-sheet" aria-labelledby="record-6">
+        <h2 class="sheet-label">第 6 頁｜統計單</h2>
+        <div class="record-content">
+          <h3 id="record-6">快篩村統計單｜第一輪</h3>
+          <p class="record-class">班級人數 <span class="write-line"></span> 人</p>
+          <table class="record-table" aria-label="第一輪統計單">
+            <thead><tr><th scope="col">觀察項目</th><th scope="col">紀錄</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">確診卡張數</th><td></td></tr>
+              <tr><th scope="row">站起來的人數</th><td></td></tr>
+              <tr><th scope="row">全班猜測站起來且確診的人數</th><td></td></tr>
+              <tr><th scope="row">翻牌後，站起來且確診的人數</th><td></td></tr>
+              <tr><th scope="row">站起來的人中，確診的比例</th><td></td></tr>
+            </tbody>
+          </table>
+          <p class="record-notes">全班的隔離決定與理由</p>
+          <div class="note-line" aria-hidden="true"></div>
+          <div class="note-line" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="print-sheet record-sheet" aria-labelledby="record-7">
+        <h2 class="sheet-label">第 7 頁｜統計單</h2>
+        <div class="record-content">
+          <h3 id="record-7">快篩村統計單｜第二輪｜流行高峰</h3>
+          <p class="record-class">班級人數 <span class="write-line"></span> 人</p>
+          <table class="record-table" aria-label="第二輪｜流行高峰統計單">
+            <thead><tr><th scope="col">觀察項目</th><th scope="col">紀錄</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">確診卡張數</th><td></td></tr>
+              <tr><th scope="row">站起來的人數</th><td></td></tr>
+              <tr><th scope="row">全班猜測站起來且確診的人數</th><td></td></tr>
+              <tr><th scope="row">翻牌後，站起來且確診的人數</th><td></td></tr>
+              <tr><th scope="row">站起來的人中，確診的比例</th><td></td></tr>
+            </tbody>
+          </table>
+          <p class="record-notes">全班的隔離決定與理由</p>
+          <div class="note-line" aria-hidden="true"></div>
+          <div class="note-line" aria-hidden="true"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-bar">
+      <p>數字皆為教學用的假設，不代表真實統計。</p>
+      <nav aria-label="頁尾導覽"><a href="index.html">快篩模擬</a><a href="village.html">快篩村</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

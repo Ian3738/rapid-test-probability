@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="先估計快篩陽性後的確診機率，再用方格圖和四格表比較兩個方向的條件機率。">
+  <title>快篩陽性，可信嗎？</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="site-name" href="index.html">快篩陽性，可信嗎？</a>
+      <nav aria-label="主導覽">
+        <a href="index.html" aria-current="page">快篩模擬</a>
+        <a href="village.html">快篩村</a>
+        <a href="print.html">列印教具</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="intro" aria-labelledby="quiz-title">
+      <h1 id="quiz-title">快篩陽性，<span class="accent">可信嗎？</span></h1>
+      <p class="lead">某地盛行率 1%。快篩敏感度 80%（確診者 80% 驗出陽性），偽陽性率 9.6%（沒確診者 9.6% 也驗出陽性）。</p>
+      <p class="question">一個人快篩陽性，他真的確診的機率大約是多少？</p>
+      <form id="quiz" class="quiz-form">
+        <label for="guess">你的估計</label>
+        <div class="guess-entry">
+          <div class="percent-input">
+            <input id="guess" type="number" min="0" max="100" step="any" inputmode="decimal" aria-describedby="guess-unit" required>
+            <span aria-hidden="true">%</span>
+            <span id="guess-unit" class="visually-hidden">單位為百分比</span>
+          </div>
+          <button class="primary" type="submit">看答案</button>
+        </div>
+      </form>
+      <div id="quiz-answer" class="quiz-answer" hidden role="region" aria-labelledby="answer-title" tabindex="-1">
+        <h2 id="answer-title">約 <span class="accent">7.8%</span></h2>
+        <p>以 1,000 人來算，10 人確診，其中 8 人驗出陽性。990 人沒確診，其中約 95 人也驗出陽性。約 103 位陽性者裡有 8 位確診，8 ÷ 103 ≈ 7.8%。按原始百分比計算，偽陽性的期望人數是 95.04 人，四捨五入後的答案仍是 7.8%。</p>
+        <p class="muted">在類似的乳房攝影題裡，Eddy（1982）記載，每 100 位醫師約有 95 位估在七到八成。Gigerenzer 與 Hoffrage（1995）以 15 道題比較不同的出題方式。大學生對標準百分比題的作答中，約 16% 採用了貝氏算法。<a href="https://doi.org/10.1017/CBO9780511809477.019">Eddy 原文</a>、<a href="https://pure.mpg.de/pubman/item/item_2543495_5/component/file_2562163/GG_How_1995.pdf">Gigerenzer 與 Hoffrage 原文</a></p>
+      </div>
+      <noscript><p>請開啟瀏覽器的 JavaScript 以查看答案和操作模擬器。</p></noscript>
+    </section>
+
+    <section class="section" id="simulator" aria-labelledby="simulator-title">
+      <div class="section-heading">
+        <h2 id="simulator-title">快篩模擬</h2>
+        <p class="muted">調整三項參數，觀察陽性者中有多少人確診。</p>
+      </div>
+
+      <div class="simulator">
+        <div class="controls" aria-labelledby="controls-title">
+          <h3 id="controls-title">快篩參數</h3>
+          <div class="range-control">
+            <div class="range-label"><label for="prevalence">盛行率</label><span id="prevalence-value">20%</span></div>
+            <input id="prevalence" type="range" min="0.1" max="50" step="0.1" value="20">
+            <div class="range-limits" aria-hidden="true"><span>0.1%</span><span>50%</span></div>
+          </div>
+          <div class="range-control">
+            <div class="range-label"><label for="sensitivity">敏感度</label><span id="sensitivity-value">80%</span></div>
+            <input id="sensitivity" type="range" min="50" max="100" step="0.1" value="80">
+            <div class="range-limits" aria-hidden="true"><span>50%</span><span>100%</span></div>
+          </div>
+          <div class="range-control">
+            <div class="range-label"><label for="false-positive">偽陽性率</label><span id="false-positive-value">1%</span></div>
+            <input id="false-positive" type="range" min="0" max="20" step="0.1" value="1">
+            <div class="range-limits" aria-hidden="true"><span>0%</span><span>20%</span></div>
+          </div>
+        </div>
+
+        <figure class="population">
+          <div class="figure-heading">
+            <h3 id="population-title">1,000 格人口圖</h3>
+            <span class="muted" id="grid-scale">每格 1 人</span>
+          </div>
+          <svg id="population-grid" viewBox="0 0 480 300" role="img" aria-labelledby="population-title" aria-describedby="grid-description"></svg>
+          <figcaption>
+            <ul class="legend" aria-label="方格圖圖例">
+              <li><span class="swatch confirmed" aria-hidden="true"></span>確診</li>
+              <li><span class="swatch" aria-hidden="true"></span>沒確診</li>
+              <li><span class="swatch outlined" aria-hidden="true"></span>陽性加框</li>
+            </ul>
+            <p id="grid-description" class="muted">各類格數依比例取整。下方四格表保留期望人數的小數。</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <fieldset class="scenarios">
+        <legend>預設情境</legend>
+        <p class="muted">各情境皆為教學假設，敏感度 80%，偽陽性率 1%。</p>
+        <div class="scenario-buttons">
+          <button type="button" data-scenario="0.1" aria-pressed="false">疫情很少時的一般民眾 <strong>0.1%</strong></button>
+          <button type="button" data-scenario="20" aria-pressed="true">2022 年高峰、有症狀的人 <strong>20%</strong></button>
+          <button type="button" data-scenario="20" aria-pressed="false">居家隔離的人 <strong>20%</strong></button>
+          <button type="button" data-scenario="0.5" aria-pressed="false">為了出國去篩的人 <strong>0.5%</strong></button>
+        </div>
+      </fieldset>
+
+      <div class="results">
+        <div>
+          <h3>四格表</h3>
+          <p class="muted" id="table-scale">以 1,000 人計算期望人數，單位為人。</p>
+          <table class="count-table" aria-label="快篩結果四格表" aria-describedby="table-scale">
+            <thead><tr><th scope="col">身分</th><th scope="col">陽性</th><th scope="col">陰性</th><th scope="col">合計</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" class="accent">確診</th><td id="true-positive" class="accent">160</td><td id="false-negative">40</td><td id="confirmed-total">200</td></tr>
+              <tr><th scope="row">沒確診</th><td id="false-positive-count">8</td><td id="true-negative">792</td><td id="healthy-total">800</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">合計</th><td id="positive-total">168</td><td id="negative-total">832</td><td id="population-total">1,000</td></tr></tfoot>
+          </table>
+        </div>
+        <div>
+          <h3>同一張表，兩種條件機率</h3>
+          <div class="comparison">
+            <div>
+              <h4>陽性預測值</h4>
+              <p class="probability">P（確診｜陽性）</p>
+              <strong id="ppv" class="result-number accent">95.24%</strong>
+              <p class="calculation muted">陽性且確診 ÷ 陽性<br><span id="ppv-calc">160 ÷ 168</span></p>
+            </div>
+            <div>
+              <h4>敏感度</h4>
+              <p class="probability">P（陽性｜確診）</p>
+              <strong id="sensitivity-result" class="result-number">80%</strong>
+              <p class="calculation muted">陽性且確診 ÷ 確診<br><span id="sensitivity-calc">160 ÷ 200</span></p>
+            </div>
+          </div>
+          <p class="muted">分子都是陽性且確診的人數。左邊從陽性者中算，右邊從確診者中算。</p>
+        </div>
+      </div>
+      <div id="simulation-status" class="visually-hidden" role="status"></div>
+    </section>
+
+    <section class="section policy" aria-labelledby="policy-title">
+      <h2 id="policy-title">2022 年 5 月臺灣的快篩政策</h2>
+      <p>當時，家用快篩陽性經醫事人員確認後，可研判為確診。適用對象分階段擴大。</p>
+      <ol class="timeline">
+        <li><time datetime="2022-05-12">5/12</time><p>適用於居家隔離、自主防疫及居家檢疫對象。<a href="https://www.cdc.gov.tw/Bulletin/Detail/OOmMjOKDtJhCzUZ1urpOfg?typeid=9">疾管署公告</a></p></li>
+        <li><time datetime="2022-05-18">5/18</time><p>擴及 65 歲以上民眾。<a href="https://www.cdc.gov.tw/Bulletin/Detail/rJX4eayUTCCmrOzpvgLIRQ?typeid=9">疾管署公告</a></p></li>
+        <li><time datetime="2022-05-23">5/23</time><p>擴及居住於原住民鄉及離島的民眾。<a href="https://www.mohw.gov.tw/dl-82657-12893aa5-35e6-4e3c-8be9-9b8128e43ae6.html#page=90">衛福部施政報告</a></p></li>
+        <li><time datetime="2022-05-26">5/26</time><p>擴及所有民眾。<a href="https://www.mohw.gov.tw/cp-2704-69732-1.html">衛福部公告</a></p></li>
+      </ol>
+      <p class="question">為什麼第一階段的適用對象包括居家隔離的人？</p>
+      <details>
+        <summary>看提示</summary>
+        <p>試著比較「居家隔離的人」和「疫情很少時的一般民眾」。兩個情境用了同樣的快篩，哪個條件改變了？</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-bar">
+      <p>數字皆為教學用的假設，不代表真實統計。</p>
+      <nav aria-label="頁尾導覽"><a href="village.html">快篩村</a><a href="print.html">列印教具</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

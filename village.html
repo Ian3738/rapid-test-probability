@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="快篩村是約 20 分鐘的課堂活動。用兩輪抽卡與快篩，討論盛行率如何影響陽性預測值。">
+  <title>快篩村｜快篩陽性，可信嗎？</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="site-name" href="index.html">快篩陽性，可信嗎？</a>
+      <nav aria-label="主導覽">
+        <a href="index.html">快篩模擬</a>
+        <a href="village.html" aria-current="page">快篩村</a>
+        <a href="print.html">列印教具</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="intro" aria-labelledby="village-title">
+      <h1 id="village-title">快篩村</h1>
+      <p class="lead">每個人只知道自己的身分。當驗出兩條線的人站起來，全班要決定是否請他們全部隔離。全程約 20 分鐘。</p>
+      <nav aria-label="本頁段落" class="jump-nav"><a href="#rounds">兩輪統計</a><a href="#class-size">班級人數對照表</a><a href="print.html">列印教具</a></nav>
+    </section>
+
+    <section class="section" aria-labelledby="setup-title">
+      <h2 id="setup-title">準備物</h2>
+      <p>以 30 人為例。第一輪用 3 張確診卡和 27 張健康卡（盛行率 10%），第二輪用 10 張確診卡和 20 張健康卡（約 33%）。另備兩個不透明的袋子、20 枚籌碼和兩張統計單。</p>
+      <table class="kit-table" aria-label="兩個快篩袋的籌碼配置">
+        <thead><tr><th scope="col">快篩袋</th><th scope="col">兩條線</th><th scope="col">一條線</th><th scope="col">陽性機率</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" class="accent">確診袋</th><td>9 枚</td><td>1 枚</td><td>90%（敏感度）</td></tr>
+          <tr><th scope="row">健康袋</th><td>1 枚</td><td>9 枚</td><td>10%（偽陽性率）</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" aria-labelledby="steps-title">
+      <h2 id="steps-title">兩輪怎麼帶</h2>
+      <ol class="steps">
+        <li>洗好第一輪的 30 張身分卡，每人抽一張，自己看過後蓋住。</li>
+        <li>由老師或助教拿兩個袋子。每位學生依自己的身分從對應的袋子抽籌碼，請老師或助教遮住袋子，避免旁人看出抽的是哪一袋。記住結果後，把籌碼放回原袋並混勻，再讓下一位抽。</li>
+        <li>抽到兩條線的人站起來。先請全班表決要不要讓站起來的人全部隔離，再猜其中有幾人真的確診。</li>
+        <li>翻開身分卡，統計站起來的人裡有幾張確診卡，填入本輪統計表並討論。</li>
+        <li>回收身分卡，換成第二輪的配置再洗牌。兩個袋子維持原配置，重做抽籌碼、表決與統計。</li>
+      </ol>
+    </section>
+
+    <section id="rounds" class="section" aria-labelledby="rounds-title">
+      <h2 id="rounds-title">兩輪統計</h2>
+      <p class="muted">填入各輪的實際人數，比例會即時更新。</p>
+      <div class="rounds">
+        <section class="round" aria-labelledby="round-one">
+          <h3 id="round-one">第一輪｜3 張確診卡</h3>
+          <table data-round aria-labelledby="round-one">
+            <tbody>
+              <tr><th scope="row"><label for="one-positive">站起來的人數</label></th><td><input type="number" id="one-positive" min="0" step="1" inputmode="numeric" data-positive aria-describedby="one-error"></td></tr>
+              <tr><th scope="row"><label for="one-confirmed">站起來且確診的人數</label></th><td><input type="number" id="one-confirmed" min="0" step="1" inputmode="numeric" data-confirmed aria-describedby="one-error"></td></tr>
+              <tr><th scope="row">站起來的人中，確診的比例</th><td><output for="one-positive one-confirmed" data-share>—</output></td></tr>
+            </tbody>
+          </table>
+          <p class="input-message" id="one-error" role="status"></p>
+          <details>
+            <summary>看期望值</summary>
+            <p>30 人中，3 位確診者預期有 2.7 人站起來（3 × 90%），27 位健康者也預期有 2.7 人站起來（27 × 10%）。按期望人數計算，2.7 ÷ 5.4 = 50%。</p>
+          </details>
+        </section>
+
+        <section class="round" aria-labelledby="round-two">
+          <h3 id="round-two">第二輪｜流行高峰</h3>
+          <table data-round aria-labelledby="round-two">
+            <tbody>
+              <tr><th scope="row"><label for="two-positive">站起來的人數</label></th><td><input type="number" id="two-positive" min="0" step="1" inputmode="numeric" data-positive aria-describedby="two-error"></td></tr>
+              <tr><th scope="row"><label for="two-confirmed">站起來且確診的人數</label></th><td><input type="number" id="two-confirmed" min="0" step="1" inputmode="numeric" data-confirmed aria-describedby="two-error"></td></tr>
+              <tr><th scope="row">站起來的人中，確診的比例</th><td><output for="two-positive two-confirmed" data-share>—</output></td></tr>
+            </tbody>
+          </table>
+          <p class="input-message" id="two-error" role="status"></p>
+          <details>
+            <summary>看期望值</summary>
+            <p>30 人中，10 位確診者預期有 9 人站起來（10 × 90%），20 位健康者預期有 2 人站起來（20 × 10%）。按期望人數計算，9 ÷ 11 ≈ 81.8%。</p>
+          </details>
+        </section>
+      </div>
+      <p class="muted">每輪的實際比例會隨抽籤結果變動。</p>
+      <div class="discussion">
+        <h3>每輪結束時可問</h3>
+        <ul>
+          <li>站起來的人是哪一群？</li>
+          <li>裡面真的確診的有幾個？</li>
+          <li>袋子沒變，為什麼兩輪結論不同？</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="class-size" class="section" aria-labelledby="class-title">
+      <h2 id="class-title">班級人數對照表</h2>
+      <p>確診卡張數按第一輪 10%、第二輪三分之一四捨五入。其餘用健康卡補足。兩袋籌碼都維持 10 枚，每抽一次就放回原袋。</p>
+      <div class="class-tables">
+        <table aria-label="20 至 32 人班級的確診卡張數">
+          <thead><tr><th scope="col">班級人數</th><th scope="col">第一輪</th><th scope="col">第二輪</th></tr></thead>
+          <tbody data-class-sizes="20"></tbody>
+        </table>
+        <table aria-label="33 至 45 人班級的確診卡張數">
+          <thead><tr><th scope="col">班級人數</th><th scope="col">第一輪</th><th scope="col">第二輪</th></tr></thead>
+          <tbody data-class-sizes="33"></tbody>
+        </table>
+      </div>
+      <noscript><p>可將班級人數分別乘以 0.1 和 1/3，再各自四捨五入成整數。</p></noscript>
+    </section>
+
+    <section class="section" aria-labelledby="care-title">
+      <h2 id="care-title">帶活動時留意</h2>
+      <p>表決只用於討論，站起來的同學不用離開座位區。揭曉後請全班看人數，避免點名或評論抽到偽陽性的同學。若有人不想站立，可舉手或由老師代為計數。每輪結束都收回身分卡。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-bar">
+      <p>數字皆為教學用的假設，不代表真實統計。</p>
+      <nav aria-label="頁尾導覽"><a href="index.html">快篩模擬</a><a href="print.html">列印教具</a></nav>
+    </div>
+  </footer>
+</body>
+</html>
