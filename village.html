@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="快篩村是約 20 分鐘的課堂活動。用兩輪抽卡與快篩，討論盛行率如何影響陽性預測值。">
+  <meta name="description" content="快篩村是約 20 分鐘的課堂活動。用兩輪抽卡與快篩，討論「本來有幾成確診」怎麼影響「兩條線的人裡幾成真的確診」。">
   <title>快篩村｜快篩陽性，可信嗎？</title>
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
@@ -16,6 +16,7 @@
       <nav aria-label="主導覽">
         <a href="index.html">快篩模擬</a>
         <a href="village.html" aria-current="page">快篩村</a>
+        <a href="draw.html">抽籤</a>
         <a href="print.html">列印教具</a>
       </nav>
     </div>
@@ -25,17 +26,18 @@
     <section class="intro" aria-labelledby="village-title">
       <h1 id="village-title">快篩村</h1>
       <p class="lead">每個人只知道自己的身分。當驗出兩條線的人站起來，全班要決定是否請他們全部隔離。全程約 20 分鐘。</p>
+      <p><b>不用印卡：</b>請學生用手機或電腦打開 <a href="draw.html">抽籤頁</a>（ian3738.github.io/rapid-test-probability/draw.html），選輪次、抽身分、做快篩，螢幕顯示兩條線的人站起來。下面的步驟換成抽籤頁照做即可。</p>
       <nav aria-label="本頁段落" class="jump-nav"><a href="#rounds">兩輪統計</a><a href="#class-size">班級人數對照表</a><a href="print.html">列印教具</a></nav>
     </section>
 
     <section class="section" aria-labelledby="setup-title">
       <h2 id="setup-title">準備物</h2>
-      <p>以 30 人為例。第一輪用 3 張確診卡和 27 張健康卡（盛行率 10%），第二輪用 10 張確診卡和 20 張健康卡（約 33%）。另備兩個不透明的袋子、20 枚籌碼和兩張統計單。</p>
+      <p>以 30 人為例。第一輪用 3 張確診卡和 27 張健康卡（10 人裡 1 人確診），第二輪用 10 張確診卡和 20 張健康卡（3 人裡 1 人確診）。另備兩個不透明的袋子、20 枚籌碼和兩張統計單。</p>
       <table class="kit-table" aria-label="兩個快篩袋的籌碼配置">
-        <thead><tr><th scope="col">快篩袋</th><th scope="col">兩條線</th><th scope="col">一條線</th><th scope="col">陽性機率</th></tr></thead>
+        <thead><tr><th scope="col">快篩袋</th><th scope="col">兩條線</th><th scope="col">一條線</th><th scope="col">意思是</th></tr></thead>
         <tbody>
-          <tr><th scope="row" class="accent">確診袋</th><td>9 枚</td><td>1 枚</td><td>90%（敏感度）</td></tr>
-          <tr><th scope="row">健康袋</th><td>1 枚</td><td>9 枚</td><td>10%（偽陽性率）</td></tr>
+          <tr><th scope="row" class="accent">確診袋</th><td>9 枚</td><td>1 枚</td><td>確診的人 90% 抽到兩條線</td></tr>
+          <tr><th scope="row">健康袋</th><td>1 枚</td><td>9 枚</td><td>健康的人 10% 也抽到兩條線</td></tr>
         </tbody>
       </table>
     </section>

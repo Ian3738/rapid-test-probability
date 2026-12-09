@@ -16,6 +16,7 @@
       <nav aria-label="主導覽">
         <a href="index.html" aria-current="page">快篩模擬</a>
         <a href="village.html">快篩村</a>
+        <a href="draw.html">抽籤</a>
         <a href="print.html">列印教具</a>
       </nav>
     </div>
@@ -24,8 +25,8 @@
   <main id="main" class="wrap">
     <section class="intro" aria-labelledby="quiz-title">
       <h1 id="quiz-title">快篩陽性，<span class="accent">可信嗎？</span></h1>
-      <p class="lead">某地盛行率 1%。快篩敏感度 80%（確診者 80% 驗出陽性），偽陽性率 9.6%（沒確診者 9.6% 也驗出陽性）。</p>
-      <p class="question">一個人快篩陽性，他真的確診的機率大約是多少？</p>
+      <p class="lead">某地每 100 人裡有 1 人確診。真的確診的人，80% 會驗出兩條線；沒確診的人，也有 9.6% 會驗出兩條線。</p>
+      <p class="question">一個人驗出兩條線，他真的確診的機率大約是多少？</p>
       <form id="quiz" class="quiz-form">
         <label for="guess">你的估計</label>
         <div class="guess-entry">
@@ -53,19 +54,19 @@
 
       <div class="simulator">
         <div class="controls" aria-labelledby="controls-title">
-          <h3 id="controls-title">快篩參數</h3>
+          <h3 id="controls-title">轉三個旋鈕</h3>
           <div class="range-control">
-            <div class="range-label"><label for="prevalence">盛行率</label><span id="prevalence-value">20%</span></div>
+            <div class="range-label"><label for="prevalence">這群人裡，本來有幾成確診<small class="term">盛行率</small></label><span id="prevalence-value">20%</span></div>
             <input id="prevalence" type="range" min="0.1" max="50" step="0.1" value="20">
             <div class="range-limits" aria-hidden="true"><span>0.1%</span><span>50%</span></div>
           </div>
           <div class="range-control">
-            <div class="range-label"><label for="sensitivity">敏感度</label><span id="sensitivity-value">80%</span></div>
+            <div class="range-label"><label for="sensitivity">確診的人，幾成驗出兩條線<small class="term">敏感度</small></label><span id="sensitivity-value">80%</span></div>
             <input id="sensitivity" type="range" min="50" max="100" step="0.1" value="80">
             <div class="range-limits" aria-hidden="true"><span>50%</span><span>100%</span></div>
           </div>
           <div class="range-control">
-            <div class="range-label"><label for="false-positive">偽陽性率</label><span id="false-positive-value">1%</span></div>
+            <div class="range-label"><label for="false-positive">沒確診的人，幾成也驗出兩條線<small class="term">偽陽性率</small></label><span id="false-positive-value">1%</span></div>
             <input id="false-positive" type="range" min="0" max="20" step="0.1" value="1">
             <div class="range-limits" aria-hidden="true"><span>0%</span><span>20%</span></div>
           </div>
@@ -90,7 +91,7 @@
 
       <fieldset class="scenarios">
         <legend>預設情境</legend>
-        <p class="muted">各情境皆為教學假設，敏感度 80%，偽陽性率 1%。</p>
+        <p class="muted">各情境皆為教學假設。快篩都一樣：確診的人 80% 驗出兩條線，沒確診的人 1% 也驗出兩條線。</p>
         <div class="scenario-buttons">
           <button type="button" data-scenario="0.1" aria-pressed="false">疫情很少時的一般民眾 <strong>0.1%</strong></button>
           <button type="button" data-scenario="20" aria-pressed="true">2022 年高峰、有症狀的人 <strong>20%</strong></button>
@@ -113,22 +114,22 @@
           </table>
         </div>
         <div>
-          <h3>同一張表，兩種條件機率</h3>
+          <h3>同一張表，問法反過來，答案差很多</h3>
           <div class="comparison">
             <div>
-              <h4>陽性預測值</h4>
+              <h4>兩條線的人裡，幾成真的確診<small class="term">陽性預測值</small></h4>
               <p class="probability">P（確診｜陽性）</p>
               <strong id="ppv" class="result-number accent">95.24%</strong>
-              <p class="calculation muted">陽性且確診 ÷ 陽性<br><span id="ppv-calc">160 ÷ 168</span></p>
+              <p class="calculation muted">兩條線又確診 ÷ 所有兩條線<br><span id="ppv-calc">160 ÷ 168</span></p>
             </div>
             <div>
-              <h4>敏感度</h4>
+              <h4>確診的人裡，幾成驗出兩條線<small class="term">敏感度</small></h4>
               <p class="probability">P（陽性｜確診）</p>
               <strong id="sensitivity-result" class="result-number">80%</strong>
-              <p class="calculation muted">陽性且確診 ÷ 確診<br><span id="sensitivity-calc">160 ÷ 200</span></p>
+              <p class="calculation muted">兩條線又確診 ÷ 所有確診<br><span id="sensitivity-calc">160 ÷ 200</span></p>
             </div>
           </div>
-          <p class="muted">分子都是陽性且確診的人數。左邊從陽性者中算，右邊從確診者中算。</p>
+          <p class="muted">上面的數字一樣，都是「兩條線又確診」的人；差在下面除的是哪一群。左邊在兩條線的人裡數，右邊在確診的人裡數。</p>
         </div>
       </div>
       <div id="simulation-status" class="visually-hidden" role="status"></div>

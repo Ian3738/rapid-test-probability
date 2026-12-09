@@ -93,7 +93,7 @@ if (quiz) {
     }
     clearTimeout(announcement);
     announcement = setTimeout(() => {
-      status.textContent = `陽性預測值 ${ppv}，敏感度 ${sensitivityText}。`;
+      status.textContent = `兩條線的人裡 ${ppv} 真的確診；確診的人裡 ${sensitivityText} 驗出兩條線。`;
     }, 200);
   }
 

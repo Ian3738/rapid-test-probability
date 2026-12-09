@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="快篩村的數位抽籤：每個人在自己的螢幕上隨機抽身分、做快篩。">
+  <title>快篩村抽籤｜快篩陽性，可信嗎？</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .draw { max-width: 30rem; margin: 2rem auto 4rem; text-align: center; }
+    .rounds { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: 1rem 0 1.5rem; }
+    .rounds button { padding: .75rem .5rem; border: 1px solid var(--line, #999); background: transparent; color: var(--ink); line-height: 1.35; }
+    .rounds button[aria-pressed="true"] { border: 2px solid var(--accent); color: var(--accent); font-weight: 700; }
+    .rounds small { display: block; font-size: .8rem; color: var(--muted); font-weight: 400; }
+    .big-btn { width: 100%; padding: 1rem; font-size: 1.25rem; }
+    .big-btn:disabled { opacity: .35; cursor: default; }
+    .card { border: 2px solid var(--ink); padding: 1.5rem 1rem; margin: 1.25rem 0; min-height: 9rem; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .5rem; }
+    .card[hidden] { display: none; }
+    .card .label { font-size: .95rem; color: var(--muted); }
+    .card .value { font-size: 3rem; font-weight: 900; letter-spacing: .1em; }
+    .card .value.sick { color: var(--accent); }
+    .card svg { width: 15rem; max-width: 100%; height: auto; }
+    .cue { font-size: 1.35rem; font-weight: 700; }
+    .hint { color: var(--muted); font-size: .9rem; }
+    .reset { margin-top: 1rem; background: transparent; border: 0; color: var(--muted); text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="site-name" href="index.html">快篩陽性，可信嗎？</a>
+      <nav aria-label="主導覽">
+        <a href="index.html">快篩模擬</a>
+        <a href="village.html">快篩村</a>
+        <a href="draw.html" aria-current="page">抽籤</a>
+        <a href="print.html">列印教具</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="draw" aria-labelledby="draw-title">
+      <h1 id="draw-title">快篩村抽籤</h1>
+      <p class="hint">老師說第幾輪，就選第幾輪。抽到什麼都不要給旁邊的人看。</p>
+
+      <div class="rounds" role="group" aria-label="選輪次">
+        <button type="button" data-p="0.1" aria-pressed="true">第一輪<small>10 人裡約 1 人確診</small></button>
+        <button type="button" data-p="0.33" aria-pressed="false">第二輪・流行高峰<small>3 人裡約 1 人確診</small></button>
+      </div>
+
+      <button id="draw-id" class="primary big-btn" type="button">抽身分</button>
+      <div id="id-card" class="card" hidden aria-live="polite">
+        <span class="label">你的身分（只有你知道）</span>
+        <span id="id-value" class="value"></span>
+      </div>
+
+      <button id="draw-test" class="primary big-btn" type="button" disabled>做快篩</button>
+      <div id="test-card" class="card" hidden aria-live="polite">
+        <span class="label">快篩結果</span>
+        <svg viewBox="0 0 240 90" role="img" aria-labelledby="test-text">
+          <rect x="4" y="4" width="232" height="82" rx="10" fill="none" stroke="currentColor" stroke-width="3"/>
+          <circle cx="40" cy="45" r="14" fill="none" stroke="currentColor" stroke-width="3"/>
+          <rect x="90" y="24" width="120" height="42" fill="none" stroke="currentColor" stroke-width="2"/>
+          <text x="128" y="20" font-size="13" text-anchor="middle" fill="currentColor">C</text>
+          <text x="172" y="20" font-size="13" text-anchor="middle" fill="currentColor">T</text>
+          <rect x="124" y="27" width="8" height="36" fill="var(--accent)"/>
+          <rect id="t-line" x="168" y="27" width="8" height="36" fill="var(--accent)"/>
+        </svg>
+        <span id="test-text" class="cue"></span>
+      </div>
+
+      <button id="reset" class="reset" type="button">重新開始（下一輪再按）</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-bar">
+      <p>快篩設定：確診的人 90% 驗出兩條線，健康的人 10% 也驗出兩條線。數字皆為教學用的假設。</p>
+      <nav aria-label="頁尾導覽"><a href="village.html">活動說明</a><a href="index.html">快篩模擬</a></nav>
+    </div>
+  </footer>
+
+  <script>
+  (() => {
+    const SENS = 0.9, FP = 0.1;
+    const rand = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 2 ** 32; };
+    const $ = (s) => document.querySelector(s);
+    const roundBtns = document.querySelectorAll(".rounds button");
+    let p = 0.1, sick = null;
+
+    roundBtns.forEach((b) => b.addEventListener("click", () => {
+      if (sick !== null) return;
+      roundBtns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      p = Number(b.dataset.p);
+    }));
+
+    $("#draw-id").addEventListener("click", () => {
+      sick = rand() < p;
+      $("#id-value").textContent = sick ? "確診" : "健康";
+      $("#id-value").className = "value" + (sick ? " sick" : "");
+      $("#id-card").hidden = false;
+      $("#draw-id").disabled = true;
+      $("#draw-test").disabled = false;
+      roundBtns.forEach((b) => (b.disabled = true));
+    });
+
+    $("#draw-test").addEventListener("click", () => {
+      const pos = rand() < (sick ? SENS : FP);
+      $("#t-line").style.display = pos ? "" : "none";
+      $("#test-text").textContent = pos ? "兩條線：請站起來" : "一條線：坐著就好";
+      $("#test-card").hidden = false;
+      $("#draw-test").disabled = true;
+    });
+
+    $("#reset").addEventListener("click", () => {
+      sick = null;
+      $("#id-card").hidden = true; $("#test-card").hidden = true;
+      $("#draw-id").disabled = false; $("#draw-test").disabled = true;
+      roundBtns.forEach((b) => (b.disabled = false));
+    });
+  })();
+  </script>
+</body>
+</html>
